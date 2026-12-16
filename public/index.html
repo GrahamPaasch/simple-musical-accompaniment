@@ -327,10 +327,12 @@
 
     <input type="file" id="import-file-input" style="display: none;" accept=".json,.txt">
 
-    <script type="module">
-        import { inject } from '@vercel/analytics';
-        inject();
+    <!-- Vercel Web Analytics for a static site (no bundler), per Vercel's docs.
+         A bare `import '@vercel/analytics'` cannot resolve in the browser. -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
+    <script defer src="/_vercel/insights/script.js"></script>
     <script src="src/js/script.js"></script>
 </body>
 </html>
